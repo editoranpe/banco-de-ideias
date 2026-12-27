@@ -23,8 +23,9 @@ O fechamento da diagramação é a etapa que mais gera retrabalho. Hoje o miolo 
 
 - Volume: 3 a 4 livros por mês.
 - Prazo médio: 90 dias para o projeto inteiro, não só a diagramação. **[Decidido]**
-- **[A validar]**: quantos dias e horas desse prazo são da diagramação e do fechamento. É só essa parte que a ferramenta reduz.
-- **[A validar]**: o que exatamente volta no fechamento (cor, imagem, quebra de página, fonte, margem, correções do autor).
+- Diagramação e fechamento, da revisão pronta ao PDF aprovado: **35 a 45 dias** e **24 a 40 horas** de trabalho por livro. **[Decidido]**: é a linha de base.
+- Voltas do arquivo: **3 por livro**, sendo 2 por ajustes de diagramação e 1 para incluir QR codes e melhorar imagens.
+- Com 3 a 4 livros por mês, são cerca de 72 a 160 horas mensais nessa etapa.
 
 ## 4. Alternativas atuais
 
@@ -43,7 +44,7 @@ Critérios para passar da fase 1 para a fase 2 **[Proposto]**:
 
 1. Cinco livros reais da NPE fechados pela ferramenta.
 2. Nenhum arquivo recusado pela gráfica ou pelo KDP nesses cinco livros.
-3. Tempo de diagramação e número de voltas menores que os de hoje. É preciso medir os valores atuais antes de começar.
+3. Até 12 horas de trabalho e no máximo 1 volta por livro, contra 24 a 40 horas e 3 voltas hoje.
 
 ## 6. Requisitos funcionais
 
@@ -52,6 +53,8 @@ Critérios para passar da fase 1 para a fase 2 **[Proposto]**:
 Lê `.docx` com títulos, parágrafos, itálico, negrito, listas, notas de rodapé, tabelas e imagens.
 
 Aceitação: nenhum texto do original se perde. O sistema compara a contagem de palavras da entrada com a da saída e mostra a diferença.
+
+O sistema avisa quando há texto dentro de imagem, como quadros e aberturas de capítulo, e pede que ele vire texto editável.
 
 ### RF02 — Confirmar a estrutura
 
@@ -67,7 +70,7 @@ Aceitação: tabela longa continua na página seguinte com o cabeçalho repetido
 
 ### RF04 — Modelos visuais NPE
 
-Quatro modelos na primeira versão, nos formatos 14×21 e 16×23 cm, cada um em versão colorida e em preto. **[Proposto]**
+Quatro modelos na primeira versão, começando pelo formato 16×23 cm (o do livro analisado) e depois 14×21 cm, cada um em versão colorida e em preto. **[Proposto]**
 
 Aceitação: trocar o modelo não altera o conteúdo nem os tipos de bloco.
 
@@ -100,7 +103,9 @@ Aceitação: sem erros no EPUBCheck e conferido no Kindle Previewer.
 
 ### RF09 — Conferência antes do fechamento
 
-Aponta, com o número da página: imagem com baixa resolução, texto fora da margem, linha isolada no topo ou no pé da página, tabela cortada e capítulo vazio.
+Aponta, com o número da página: imagem com baixa resolução, texto fora da margem, página quase vazia, linha isolada no topo ou no pé da página, tabela cortada e capítulo vazio.
+
+Também aponta suspeitas no texto: caractere solto, pontuação duplicada, número colado em palavra e palavra fora do dicionário nos títulos.
 
 Aceitação: problema grave bloqueia a aprovação; aviso leve pode ser aceito com justificativa.
 
@@ -109,6 +114,12 @@ Aceitação: problema grave bloqueia a aprovação; aviso leve pode ser aceito c
 Estados: rascunho, em revisão, ajustes pedidos, aprovado. A aprovação final é sempre da equipe NPE. **[Decidido]**
 
 Aceitação: os arquivos finais só são liberados após a aprovação. Qualquer mudança posterior cria nova versão e exige nova aprovação.
+
+### RF11 — QR code gerado pelo sistema
+
+A equipe cola o link e o sistema desenha o QR code em vetor, na posição do modelo.
+
+Aceitação: o código é lido no PDF final e abre o link informado; trocar o link não exige refazer a página.
 
 ## 7. Permissões
 
@@ -144,6 +155,26 @@ Limites do teste:
 - O perfil de cor é genérico; falta o da gráfica.
 - A página saiu com diferença de cerca de 0,1 mm na altura; é preciso corrigir.
 
+### Teste com livro real, 27/12/2026
+
+Um livro já publicado (258 páginas, 16×23 cm, colorido) foi analisado, e 32 páginas do capítulo 2 foram refeitas a partir do Word.
+
+O que o arquivo original mostrou:
+
+- PDF/X-1a:2001, perfil Coated FOGRA39, sangria de 5 mm. Adotar como padrão, a confirmar com a gráfica.
+- Quadros de dica, aberturas de capítulo e canvas eram imagens coladas: qualquer correção exige refazer a arte.
+- 446 parágrafos vazios no Word, vários deles usados para empurrar conteúdo de página.
+- Várias imagens entre 192 e 220 ppi, abaixo dos 300 ppi usuais.
+- Pelo menos quatro erros de texto passaram no arquivo final.
+
+O que a amostra mostrou:
+
+- Montagem e conversão em segundos, sem perda de texto no trecho. O tempo para confirmar a estrutura não foi medido.
+- Área de corte exata de 160×230 mm, sem RGB, fontes incorporadas, perfil FOGRA39.
+- Os dois QR codes do trecho foram refeitos em vetor e lidos no PDF final.
+- Pendências: Preflight, páginas com muito espaço vazio antes de figuras de página inteira e dica isolada em uma página.
+- O texto das imagens foi transcrito manualmente na amostra; leitura automática ainda não foi testada.
+
 ### Arquitetura **[Proposto]**
 
 - Projeto separado do Banco de Ideias, com repositório próprio.
@@ -154,7 +185,7 @@ Limites do teste:
 
 ## 10. Escopo inicial e fora de escopo
 
-Dentro: RF01 a RF10, para uso da equipe.
+Dentro: RF01 a RF11, para uso da equipe.
 
 Fora da primeira versão: capa e lombada, ficha catalográfica, ISBN, escrita ou revisão por IA, livro infantil ilustrado, edição pelo celular, pagamento e cadastro público.
 
@@ -194,8 +225,8 @@ A revisão humana é o diferencial, mas tem custo por livro e limita quantos pod
 
 ## 15. Etapas sugeridas
 
-1. Comparar o Word e o PDF/X-1a de um livro já publicado.
-2. Refazer um capítulo desse livro e validar no Acrobat, na gráfica e no KDP.
+1. Comparar o Word e o PDF/X-1a de um livro já publicado. **Feito.**
+2. Refazer um capítulo desse livro (**feito**) e validar no Acrobat, na gráfica e no KDP (**pendente**).
 3. Só então construir importação, estrutura e modelos.
 4. Adicionar conferência e aprovação.
 5. Fechar cinco livros reais e medir.
