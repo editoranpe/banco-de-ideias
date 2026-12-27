@@ -40,11 +40,11 @@ O fechamento da diagramação é a etapa que mais gera retrabalho. Hoje o miolo 
 
 Objetivo principal: vender a ferramenta. **[Decidido]** A fase interna existe para provar que ela funciona.
 
-Critérios para passar da fase 1 para a fase 2 **[Proposto]**:
+Critérios para passar da fase 1 para a fase 2:
 
 1. Cinco livros reais da NPE fechados pela ferramenta.
 2. Nenhum arquivo recusado pela gráfica ou pelo KDP nesses cinco livros.
-3. Até 12 horas de trabalho e no máximo 1 volta por livro, contra 24 a 40 horas e 3 voltas hoje.
+3. Até 12 horas de trabalho e no máximo 1 volta por livro, contra 24 a 40 horas e 3 voltas hoje. **[Decidido]**
 
 ## 6. Requisitos funcionais
 
@@ -70,7 +70,16 @@ Aceitação: tabela longa continua na página seguinte com o cabeçalho repetido
 
 ### RF04 — Modelos visuais NPE
 
-Quatro modelos na primeira versão, começando pelo formato 16×23 cm (o do livro analisado) e depois 14×21 cm, cada um em versão colorida e em preto. **[Proposto]**
+A ferramenta usa modelos padrão da Editora NPE; não imita o visual de livros anteriores. **[Decidido]**
+
+Quatro modelos na primeira versão, cada um em cor e em preto e branco. Começam em 16×23 cm; 14×21 cm vem depois. **[Proposto]**:
+
+- **Essencial:** negócios, carreira e gestão.
+- **Impacto:** vendas, liderança e palestrantes.
+- **Clássico:** biografia, direito e ensaio.
+- **Prático:** métodos, cursos e livros com exercícios.
+
+O protótipo dos quatro está em `prototipos/diagramacao/`. Todas as fontes têm licença aberta (SIL OFL). Tabelas de até seis linhas não se dividem entre páginas.
 
 Aceitação: trocar o modelo não altera o conteúdo nem os tipos de bloco.
 

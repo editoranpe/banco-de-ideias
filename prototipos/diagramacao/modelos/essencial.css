@@ -1,0 +1,13 @@
+/* Essencial: claro e contido. Negócios, carreira, gestão. */
+:root{--c1:#373B83;--c2:#F5007E;--claro:#eef0f7}
+@page:left{@top-left{content:"Do conhecimento ao livro";font:500 7.5pt Montserrat;color:#777}@bottom-left{content:counter(page);font:700 9pt Montserrat;color:#373B83}}
+@page:right{@top-right{content:"Organize o que você já sabe";font:500 7.5pt Montserrat;color:#777}@bottom-right{content:counter(page);font:700 9pt Montserrat;color:#373B83}}
+html{font:10.5pt/15.5pt "Source Serif 4"}p+p{margin-top:0}
+h1,h2,h3,h4,.titulo,.abertura,th,figcaption,.qr{font-family:Montserrat}
+.abertura{padding:92mm 24mm 0 23mm;color:var(--c1)}.rotulo{font:700 9pt Montserrat;color:var(--c2)}.num{font:800 92pt/1 Montserrat;margin:0 0 5mm -1mm}.abertura h1{font:800 30pt/1.12 Montserrat}.linha{font:500 11pt/17pt Montserrat;color:#444;margin-top:8mm;padding-top:7mm;border-top:.8mm solid var(--c2)}
+h2{font:800 17pt/21pt Montserrat;color:var(--c1);margin:9mm 0 4mm}h3{font:700 12.5pt/16pt Montserrat;color:var(--c1);margin:6mm 0 2.5mm}h4{font:700 10.5pt/14pt Montserrat;margin:5mm 0 2mm}main>h2:first-child{margin-top:0}
+.dica{background:var(--claro);border-left:1.2mm solid var(--c2);padding:5mm 6mm}.dica .titulo,.exercicio .titulo{font-weight:800;font-size:10.5pt;color:var(--c1);margin-bottom:1.5mm}
+.exercicio{border:.4mm solid var(--c1);padding:5mm 6mm 7mm}.campo{font-weight:600}
+.citacao{margin:7mm 10mm;font:600 14pt/20pt Montserrat;color:var(--c1)}
+table{font-size:9.5pt;line-height:13pt}th{font-size:8.5pt;font-weight:700;color:var(--c1);border-bottom:.6mm solid var(--c1)}td{border-bottom:.2mm solid #bbb}
+.etapas circle{fill:var(--c1)}.fio{stroke:var(--c2);stroke-width:2.5}.n{fill:#fff;font:700 20px Montserrat}.t{fill:#000;font:600 14px Montserrat}figcaption{font-size:8.5pt;color:#444}.qr{font-size:9.5pt}

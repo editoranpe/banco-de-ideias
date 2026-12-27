@@ -1,0 +1,14 @@
+/* Prático: caderno de trabalho. Métodos, cursos, livros com exercícios. */
+:root{--c1:#373B83;--c2:#F5007E;--c3:#FFD000}
+@page:left{@bottom-left{content:counter(page);font:800 10pt Montserrat}@left-middle{content:"1";font:800 11pt Montserrat;text-align:left;padding-left:3mm}background:url(aba.svg) left -5mm center/13mm 16mm no-repeat}
+@page:right{@bottom-right{content:counter(page);font:800 10pt Montserrat}@right-middle{content:"1";font:800 11pt Montserrat;text-align:right;padding-right:3mm}background:url(aba.svg) right -5mm center/13mm 16mm no-repeat}
+@page abertura{background:#FFD000}
+html{font:10.5pt/16pt "Source Sans 3"}
+.abertura{padding:30mm 24mm 0 23mm}.rotulo{font:700 13pt Montserrat}.num{font:800 120pt/1 Montserrat;margin-left:-2mm}.abertura h1{font:800 32pt/1.1 Montserrat;margin-top:30mm}.linha{font:600 11.5pt/17pt Montserrat;margin-top:8mm}
+h2{font:800 18pt/22pt Montserrat;margin:9mm 0 4mm}h3{font:700 12.5pt/16pt Montserrat;margin:6mm 0 2.5mm}h4{font:700 10.5pt/14pt Montserrat;margin:5mm 0 2mm}main>h2:first-child{margin-top:0}
+.dica{background:#fff3bf;border-radius:3mm;padding:5mm 6mm}.dica .titulo{font:800 11pt/1.2 Montserrat;margin-bottom:2mm}
+.exercicio{border:.5mm solid var(--c1);border-radius:3mm}.exercicio .titulo{background:var(--c1);color:#fff;font:800 12pt/1 Montserrat;padding:3mm 6mm 3.5mm;border-radius:2mm 2mm 0 0}.exercicio .corpo{padding:4mm 6mm 8mm}.campo{font-weight:700}
+.citacao{margin:7mm 0 7mm;font:700 15pt/20pt Montserrat;color:var(--c1)}
+table{font-size:10pt;line-height:13.5pt}th{background:#fff3bf;font:700 8.5pt/12pt Montserrat}th,td{border:.25mm solid #999}
+.lista{border:.5mm solid var(--c1);border-radius:3mm;padding:5mm 6mm 3mm}.lista li::before{border-radius:.8mm}
+.etapas circle{fill:var(--c3)}.fio{stroke:#000;stroke-width:2}.n{fill:#000;font:800 20px Montserrat}.t{fill:#000;font:700 14px Montserrat}figcaption{font:600 8.5pt Montserrat}.qr{font:600 9.5pt/14pt Montserrat}

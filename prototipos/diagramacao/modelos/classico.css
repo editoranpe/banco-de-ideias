@@ -1,0 +1,13 @@
+/* Clássico: serifado, sem blocos de cor. Biografia, direito, ensaio. */
+:root{--c1:#373B83}
+@page:left{@top-center{content:"Do conhecimento ao livro";font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
+@page:right{@top-center{content:"Organize o que você já sabe";font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
+@page abertura{@top-center{content:none}}
+html{font:12pt/16.5pt "EB Garamond"}
+.abertura{text-align:center;padding:58mm 26mm 0}.rotulo{font-style:italic;font-size:15pt}.num{font-size:46pt;line-height:1.2;color:var(--c1)}.abertura h1{font:500 30pt/1.15 "EB Garamond";text-align:center;margin:12mm 0 9mm}.abertura .linha{text-align:center;font-style:italic;font-size:13pt;line-height:19pt;border-top:.25mm solid var(--c1);padding:8mm 6mm 0}
+h2{font:500 20pt/24pt "EB Garamond";color:var(--c1);margin:10mm 0 4mm;text-align:center}h3{font:italic 500 15pt/19pt "EB Garamond";margin:6mm 0 2.5mm}h4{font:700 12pt/16pt "EB Garamond";margin:5mm 0 1.5mm}main>h2:first-child{margin-top:0}
+.dica,.exercicio{border-top:.5mm solid var(--c1);border-bottom:.2mm solid var(--c1);padding:4mm 5mm 5mm;margin:6mm 0}.dica .titulo,.exercicio .titulo{font:italic 500 15pt/1.2 "EB Garamond";color:var(--c1);text-align:center;margin-bottom:2mm}
+.citacao{margin:7mm 14mm;font-style:italic;font-size:15pt;line-height:20pt}.citacao p{text-align:center}
+table{font-size:11pt;line-height:14pt;border-top:.5mm solid #000;border-bottom:.5mm solid #000}th{font-weight:700;border-bottom:.25mm solid #000}
+.lista li::before{border-radius:50%;border-width:.25mm}
+.etapas circle{fill:#fff;stroke:var(--c1);stroke-width:1.5}.fio{stroke:var(--c1);stroke-width:1}.n{fill:var(--c1);font:500 24px "EB Garamond"}.t{fill:#000;font:italic 400 18px "EB Garamond"}figcaption{font-style:italic;font-size:10.5pt}

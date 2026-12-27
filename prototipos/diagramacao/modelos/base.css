@@ -1,0 +1,18 @@
+/* Estrutura comum. Os modelos mudam só a aparência. */
+@page{size:160mm 230mm;margin:22mm 18mm 22mm 23mm;@footnote{border-top:.2mm solid #000;padding-top:1.5mm}}
+@page:left{margin:22mm 23mm 22mm 18mm}
+@page abertura{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}@bottom-center{content:none}@left-middle{content:none}@right-middle{content:none}}
+body{margin:0;color:#000}p{margin:0;text-align:justify;text-indent:6mm;orphans:2;widows:2}
+.primeiro,h2+p,h3+p,h4+p{text-indent:0}
+h1,h2,h3,h4{text-align:left;break-after:avoid;break-inside:avoid;margin:0;text-wrap:balance}.citacao p{text-wrap:balance}
+.abertura{page:abertura;break-before:recto;break-after:page}.abertura p{text-indent:0;text-align:left}
+ul{margin:2.5mm 0 3.5mm;padding-left:6mm}li{margin-bottom:1mm;orphans:2;widows:2}
+.dica,.exercicio,figure,.qr,.citacao,.curta,.lista{break-inside:avoid}.dica p,.exercicio p,.citacao p{text-indent:0;text-align:left}
+.dica,.exercicio{margin:5mm 0}.titulo{break-after:avoid}
+figure{margin:5mm 0;text-align:center}figure svg{width:100%}.etapas text{text-anchor:middle}
+.citacao{margin:6mm 0}
+table{width:100%;border-collapse:collapse;margin:4mm 0 6mm}thead{display:table-header-group}tr{break-inside:avoid}th,td{text-align:left;vertical-align:top;padding:2mm 2.2mm}
+.campo{margin-top:3mm}.linhas i{display:block;height:8mm;border-bottom:.2mm solid #888}
+.lista{list-style:none;padding:0}.lista li{position:relative;padding-left:8mm;margin-bottom:2mm}.lista li::before{content:"";position:absolute;left:0;top:.6mm;width:3.6mm;height:3.6mm;border:.35mm solid var(--c1)}
+.qr{display:flex;align-items:center;gap:5mm;margin:6mm 0 0;break-before:avoid}.qr img{width:24mm;height:24mm;flex:none}.qr .texto{text-align:left}
+.nota{float:footnote;font-size:8.5pt;line-height:11.5pt;text-indent:0;text-align:left}.nota::footnote-call{content:counter(footnote);font-size:65%;vertical-align:super;line-height:0}.nota::footnote-marker{content:counter(footnote) ". "}

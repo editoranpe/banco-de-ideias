@@ -1,0 +1,15 @@
+/* Impacto: blocos cheios de cor. Vendas, liderança, palestrantes. */
+:root{--c1:#373B83;--c2:#F5007E;--c3:#FFD000}
+@page:left{@bottom-left{content:counter(page) "   Do conhecimento ao livro";font:700 8pt Montserrat;color:#373B83}}
+@page:right{@bottom-right{content:"Organize o que você já sabe   " counter(page);font:700 8pt Montserrat;color:#373B83}}
+@page abertura{background:#373B83}
+html{font:10.5pt/16pt "Source Sans 3"}
+.abertura{color:#fff;position:relative;height:230mm;overflow:visible}.rotulo{display:none}
+.num{position:absolute;left:-5mm;top:-5mm;width:92mm;height:104mm;box-sizing:border-box;padding:34mm 0 0 28mm;background:var(--c2);font:900 150pt/1 Montserrat}.abertura h1{position:absolute;left:23mm;top:118mm;width:118mm;font:900 34pt/1.08 Montserrat}.linha{position:absolute;left:23mm;top:178mm;width:104mm;font:600 11.5pt/17pt Montserrat;color:var(--c3)}
+h2{font:900 21pt/24pt Montserrat;color:var(--c1);margin:9mm 0 4.5mm}h3{font:800 13pt/17pt Montserrat;color:var(--c2);margin:6mm 0 2.5mm}h4{font:800 10.5pt/14pt Montserrat;color:var(--c1);margin:5mm 0 2mm}main>h2:first-child{margin-top:0}
+.dica{background:var(--c1);color:#fff;padding:7mm 8mm}.dica .titulo{font:900 15pt/1 Montserrat;color:var(--c3);margin-bottom:3mm}.dica p{font-weight:600}
+.exercicio{border:1mm solid var(--c3)}.exercicio .titulo{background:var(--c3);font:900 14pt/1 Montserrat;padding:3mm 6mm 3.5mm;color:#000}.exercicio .corpo{padding:4mm 6mm 7mm}.campo{font-weight:700}
+.citacao{margin:8mm 0;font:900 19pt/24pt Montserrat;color:var(--c2)}
+table{font-size:10pt;line-height:13.5pt}th{background:var(--c1);color:#fff;font:700 8.5pt/12pt Montserrat}tbody tr:nth-child(even){background:#eef0f7}
+.lista li::before{border:.6mm solid var(--c2)}li::marker{color:var(--c2)}
+.etapas circle{fill:var(--c2)}.fio{stroke:var(--c1);stroke-width:6}.n{fill:#fff;font:900 21px Montserrat}.t{fill:var(--c1);font:800 15px Montserrat}figcaption{font:600 8.5pt Montserrat}.qr{font:600 9.5pt/14pt Montserrat;background:#eef0f7;padding:5mm}
