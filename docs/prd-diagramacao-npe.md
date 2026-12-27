@@ -22,7 +22,8 @@ Começa como ferramenta interna. Depois de validada em livros reais, é vendida 
 O fechamento da diagramação é a etapa que mais gera retrabalho. Hoje o miolo é feito no Word e fechado em PDF/X-1a no Acrobat Pro.
 
 - Volume: 3 a 4 livros por mês.
-- Prazo médio: 90 dias. **[A validar]**: confirmar se é o projeto inteiro ou só a diagramação.
+- Prazo médio: 90 dias para o projeto inteiro, não só a diagramação. **[Decidido]**
+- **[A validar]**: quantos dias e horas desse prazo são da diagramação e do fechamento. É só essa parte que a ferramenta reduz.
 - **[A validar]**: o que exatamente volta no fechamento (cor, imagem, quebra de página, fonte, margem, correções do autor).
 
 ## 4. Alternativas atuais
