@@ -1,7 +1,7 @@
 /* Clássico: serifado, sem blocos de cor. Biografia, direito, ensaio. */
-:root{--c1:#373B83}
-@page:left{@top-center{content:"Do conhecimento ao livro";font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
-@page:right{@top-center{content:"Organize o que você já sabe";font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
+:root{--c1:{{principal}}}
+@page:left{@top-center{content:"{{titulo}}";font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
+@page:right{@top-center{content:string(capitulo);font:italic 400 9.5pt "EB Garamond"}@bottom-center{content:counter(page);font:400 10pt "EB Garamond"}}
 @page abertura{@top-center{content:none}}
 html{font:12pt/16.5pt "EB Garamond"}
 .abertura{text-align:center;padding:58mm 26mm 0}.rotulo{font-style:italic;font-size:15pt}.num{font-size:46pt;line-height:1.2;color:var(--c1)}.abertura h1{font:500 30pt/1.15 "EB Garamond";text-align:center;margin:12mm 0 9mm}.abertura .linha{text-align:center;font-style:italic;font-size:13pt;line-height:19pt;border-top:.25mm solid var(--c1);padding:8mm 6mm 0}

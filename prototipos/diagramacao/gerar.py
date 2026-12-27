@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gera a amostra em um ou mais modelos: PDF em cor (CMYK) e em preto e branco.
 
-Uso: python3 gerar.py --icc perfil-cmyk.icc [modelo ...]
+Uso: python3 gerar.py --icc perfil-cmyk.icc [--cor "#0B6E4F"] [modelo ...]
 Requer: npm install; Ghostscript; pip install pikepdf lxml pyphen segno
 """
-import argparse, datetime, os, re, shutil, subprocess
+import argparse, colorsys, datetime, os, re, shutil, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pikepdf, pyphen, segno
@@ -17,7 +17,43 @@ FONTES = {'Montserrat': ('montserrat', [500, 600, 700, 800, 900], ['normal']),
           'Source Serif 4': ('source-serif-4', [400, 700], ['normal', 'italic']),
           'Source Sans 3': ('source-sans-3', [400, 600, 700], ['normal', 'italic']),
           'EB Garamond': ('eb-garamond', [400, 500, 700], ['normal', 'italic'])}
+PALETA_PADRAO = {'principal': '#373B83', 'secundaria': '#F5007E', 'viva': '#FFD000', 'claro': '#EEF0F7', 'claro-viva': '#FFF3BF'}
 HIFEN = pyphen.Pyphen(lang='pt_BR', left=2, right=3)
+
+
+def luminancia(cor):
+    canais = [int(cor[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in canais)
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def contraste(a, b):
+    x, y = sorted((luminancia(a), luminancia(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+def ajustar(cor, fundo, minimo, passo):
+    """Escurece (passo < 0) ou clareia (passo > 0) até o contraste mínimo, sem mudar o matiz."""
+    h, l, s = colorsys.rgb_to_hls(*(int(cor[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    while contraste(cor, fundo) < minimo and (l > 0 if passo < 0 else l < 1):
+        l = min(1, max(0, l + passo))
+        cor = '#' + ''.join(f'{round(c * 255):02X}' for c in colorsys.hls_to_rgb(h, l, s))
+    return cor
+
+
+def clarear(cor, parte):
+    return '#' + ''.join(f'{round(int(cor[i:i + 2], 16) * parte + 255 * (1 - parte)):02X}' for i in (1, 3, 5))
+
+
+def criar_paleta(cor=None):
+    """Da cor do livro saem tons legíveis: branco sobre principal e secundária, preto sobre viva."""
+    if not cor: return dict(PALETA_PADRAO)
+    if not re.fullmatch(r'#[0-9A-Fa-f]{6}', cor): raise ValueError('use a cor no formato #RRGGBB')
+    cor = cor.upper()
+    principal = ajustar(cor, '#FFFFFF', 7, -.01)
+    viva = ajustar(ajustar(cor, '#000000', 9, .01), principal, 4.5, .01)
+    return {'principal': principal, 'secundaria': ajustar(cor, '#FFFFFF', 4.5, -.01), 'viva': viva,
+            'claro': clarear(cor, .09), 'claro-viva': clarear(viva, .3)}
 
 
 def css_fontes():
@@ -30,7 +66,6 @@ def copiar_recursos(saida):
     # O Vivliostyle só enxerga arquivos dentro da pasta de trabalho.
     (saida / 'fontes').mkdir(exist_ok=True)
     (saida / 'fontes.css').write_text(css_fontes())
-    for arq in (AQUI / 'modelos').iterdir(): shutil.copy(arq, saida)
     for pasta, pesos, estilos in FONTES.values():
         for p in pesos:
             for e in estilos: shutil.copy(AQUI / f'node_modules/@fontsource/{pasta}/files/{pasta}-latin-{p}-{e}.woff2', saida / 'fontes')
@@ -45,8 +80,14 @@ def conferir_fontes(pdf):
     if not nomes or estranhas: raise RuntimeError(f'{pdf.name}: fontes inesperadas {estranhas or "(nenhuma)"}')
 
 
-def preparar(modelo, saida):
+def preparar(modelo, saida, paleta):
     doc = html.parse(str(AQUI / 'amostra.html')).getroot()
+    titulo = doc.findtext('.//title').replace('\\', '\\\\').replace('"', '\\"')
+    valores = {**paleta, 'titulo': titulo}
+    # aba.svg só é usada pelo modelo Prático; cada modelo grava os próprios arquivos.
+    for arq in ('base.css', f'{modelo}.css') + (('aba.svg',) if modelo == 'pratico' else ()):
+        texto = re.sub(r'\{\{([\w-]+)\}\}', lambda m: valores[m[1]], (AQUI / 'modelos' / arq).read_text(encoding='utf-8'))
+        (saida / (f'{modelo}-base.css' if arq == 'base.css' else arq)).write_text(texto, encoding='utf-8')
     # A última palavra do parágrafo fica inteira; aberturas, citações e listas não são hifenizadas.
     hifenizar = lambda t: re.sub(r'[A-Za-zÀ-ú]{6,}(?=[^.!?]*\s)', lambda m: HIFEN.inserted(m[0], '\u00ad'), t)
     for p in doc.xpath('//main/p'):
@@ -58,7 +99,7 @@ def preparar(modelo, saida):
         nome = f'qr-{modelo}-{n}.svg'
         segno.make(q.get('data-url'), error='m').save(str(saida / nome), border=0, xmldecl=False, omitsize=True)
         q.insert(0, html.fragment_fromstring(f'<img alt="QR code" src="{nome}">'))
-    for arq in ('fontes.css', 'base.css', f'{modelo}.css'):
+    for arq in ('fontes.css', f'{modelo}-base.css', f'{modelo}.css'):
         doc.head.append(html.fragment_fromstring(f'<link rel="stylesheet" href="{arq}">'))
     destino = saida / f'{modelo}.html'
     destino.write_text('<!doctype html>\n' + html.tostring(doc, encoding='unicode'), encoding='utf-8')
@@ -113,10 +154,10 @@ def marcar_x1a(arquivo, referencia, destino, icc, titulo, condicao):
         p.save(destino, force_version='1.3', object_stream_mode=pikepdf.ObjectStreamMode.disable)
 
 
-def gerar(modelo, saida, icc, condicao, navegador):
-    pagina = preparar(modelo, saida)
+def gerar(modelo, saida, icc, condicao, navegador, paleta):
+    pagina = preparar(modelo, saida, paleta)
     rgb, neutro = saida / f'{modelo}-rgb.pdf', saida / f'{modelo}-neutro.pdf'
-    comando = ['npx', 'vivliostyle', 'build', pagina.name, '-o', rgb.name, '--bleed', '5mm', '--crop-marks', '--crop-offset', '10mm']
+    comando = [str(AQUI / 'node_modules/.bin/vivliostyle'), 'build', pagina.name, '-o', rgb.name, '--bleed', '5mm', '--crop-marks', '--crop-offset', '10mm']
     if navegador: comando += ['--executable-browser', navegador]
     r = subprocess.run(comando, cwd=saida, capture_output=True, text=True)
     if r.returncode or not rgb.exists(): raise RuntimeError(r.stdout + r.stderr)
@@ -133,11 +174,14 @@ def gerar(modelo, saida, icc, condicao, navegador):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('modelos', nargs='*'); a.add_argument('--icc', required=True); a.add_argument('--condicao', default='FOGRA39')
+    a.add_argument('modelos', nargs='*'); a.add_argument('--icc', required=True); a.add_argument('--cor', help='cor de destaque do livro, #RRGGBB'); a.add_argument('--saida', default=str(AQUI / 'saida')); a.add_argument('--condicao', default='FOGRA39')
     a.add_argument('--navegador', default='/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None)
     o = a.parse_args(); escolhidos = o.modelos or MODELOS
     if set(escolhidos) - set(MODELOS): a.error('modelos disponíveis: ' + ', '.join(MODELOS))
     if not shutil.which('gs'): a.error('Ghostscript não encontrado')
-    saida = AQUI / 'saida'; saida.mkdir(exist_ok=True); copiar_recursos(saida)
+    try: paleta = criar_paleta(o.cor)
+    except ValueError as e: a.error(str(e))
+    if o.cor: print('tons:', ', '.join(f'{k} {v}' for k, v in paleta.items()))
+    saida = Path(o.saida).resolve(); saida.mkdir(parents=True, exist_ok=True); copiar_recursos(saida)
     with ThreadPoolExecutor(2) as ex:
-        for m in ex.map(lambda m: gerar(m, saida, str(Path(o.icc).resolve()), o.condicao, o.navegador), escolhidos): print('pronto:', m)
+        for m in ex.map(lambda m: gerar(m, saida, str(Path(o.icc).resolve()), o.condicao, o.navegador, paleta), escolhidos): print('pronto:', m)

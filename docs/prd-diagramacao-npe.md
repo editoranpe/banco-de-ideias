@@ -72,16 +72,18 @@ Aceitação: tabela longa continua na página seguinte com o cabeçalho repetido
 
 A ferramenta usa modelos padrão da Editora NPE; não imita o visual de livros anteriores. **[Decidido]**
 
-Quatro modelos na primeira versão, cada um em cor e em preto e branco. Começam em 16×23 cm; 14×21 cm vem depois. **[Proposto]**:
+Quatro modelos na primeira versão, cada um em cor e em preto e branco. Começam em 16×23 cm; 14×21 cm vem depois. Os quatro foram aprovados em 27/12/2026. **[Decidido]**:
 
 - **Essencial:** negócios, carreira e gestão.
 - **Impacto:** vendas, liderança e palestrantes.
 - **Clássico:** biografia, direito e ensaio.
 - **Prático:** métodos, cursos e livros com exercícios.
 
-O protótipo dos quatro está em `prototipos/diagramacao/`. Todas as fontes têm licença aberta (SIL OFL). Tabelas de até seis linhas não se dividem entre páginas.
+O protótipo dos quatro está em `prototipos/diagramacao/`. Todas as fontes têm licença aberta (SIL OFL). Tabelas de até seis linhas não se dividem: sobem para o topo da página seguinte e o texto ocupa o espaço que sobraria.
 
-Aceitação: trocar o modelo não altera o conteúdo nem os tipos de bloco.
+A cor de destaque muda por livro. **[Decidido]** O sistema gera os tons a partir da cor escolhida e a escurece ou clareia quando necessário, para manter o texto legível. Sem escolha, valem as cores da Editora NPE.
+
+Aceitação: trocar o modelo ou a cor não altera o conteúdo nem os tipos de bloco. Qualquer cor escolhida mantém contraste mínimo de 4,5 para 1 nos textos coloridos.
 
 ### RF05 — Cor do miolo
 

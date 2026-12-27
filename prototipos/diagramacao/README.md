@@ -21,11 +21,13 @@ pip install pikepdf lxml pyphen segno
 python3 gerar.py --icc /caminho/perfil-cmyk.icc
 ```
 
+Para mudar a cor de destaque do livro, acrescente `--cor "#0B6E4F"`. Os tons são derivados dela com contraste mínimo garantido; `python3 -m unittest teste_paleta` confere isso.
+
 O perfil de cor não está no repositório. Use o indicado pela gráfica; a condição padrão é `FOGRA39`. Os PDFs saem em `saida/`, em cor e em preto e branco.
 
 ## Limites
 
 - Os metadados PDF/X-1a são gravados pelo script. A conformidade só é confirmada por um Preflight.
-- Título, autor e número de capítulo dos cabeçalhos estão fixos no CSS da amostra.
+- O conteúdo ainda é um HTML preparado à mão; a importação do Word não está aqui.
 - Blocos que não podem ser divididos podem deixar espaço vazio no fim da página.
 - As fontes usadas têm licença aberta (SIL OFL).

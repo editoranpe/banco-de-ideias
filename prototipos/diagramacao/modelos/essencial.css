@@ -1,7 +1,7 @@
 /* Essencial: claro e contido. Negócios, carreira, gestão. */
-:root{--c1:#373B83;--c2:#F5007E;--claro:#eef0f7}
-@page:left{@top-left{content:"Do conhecimento ao livro";font:500 7.5pt Montserrat;color:#777}@bottom-left{content:counter(page);font:700 9pt Montserrat;color:#373B83}}
-@page:right{@top-right{content:"Organize o que você já sabe";font:500 7.5pt Montserrat;color:#777}@bottom-right{content:counter(page);font:700 9pt Montserrat;color:#373B83}}
+:root{--c1:{{principal}};--c2:{{secundaria}};--claro:{{claro}}}
+@page:left{@top-left{content:"{{titulo}}";font:500 7.5pt Montserrat;color:#777}@bottom-left{content:counter(page);font:700 9pt Montserrat;color:{{principal}}}}
+@page:right{@top-right{content:string(capitulo);font:500 7.5pt Montserrat;color:#777}@bottom-right{content:counter(page);font:700 9pt Montserrat;color:{{principal}}}}
 html{font:10.5pt/15.5pt "Source Serif 4"}p+p{margin-top:0}
 h1,h2,h3,h4,.titulo,.abertura,th,figcaption,.qr{font-family:Montserrat}
 .abertura{padding:92mm 24mm 0 23mm;color:var(--c1)}.rotulo{font:700 9pt Montserrat;color:var(--c2)}.num{font:800 92pt/1 Montserrat;margin:0 0 5mm -1mm}.abertura h1{font:800 30pt/1.12 Montserrat}.linha{font:500 11pt/17pt Montserrat;color:#444;margin-top:8mm;padding-top:7mm;border-top:.8mm solid var(--c2)}

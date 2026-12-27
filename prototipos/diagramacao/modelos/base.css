@@ -16,3 +16,6 @@ table{width:100%;border-collapse:collapse;margin:4mm 0 6mm}thead{display:table-h
 .lista{list-style:none;padding:0}.lista li{position:relative;padding-left:8mm;margin-bottom:2mm}.lista li::before{content:"";position:absolute;left:0;top:.6mm;width:3.6mm;height:3.6mm;border:.35mm solid var(--c1)}
 .qr{display:flex;align-items:center;gap:5mm;margin:6mm 0 0;break-before:avoid}.qr img{width:24mm;height:24mm;flex:none}.qr .texto{text-align:left}
 .nota{float:footnote;font-size:8.5pt;line-height:11.5pt;text-indent:0;text-align:left}.nota::footnote-call{content:counter(footnote);font-size:65%;vertical-align:super;line-height:0}.nota::footnote-marker{content:counter(footnote) ". "}
+.abertura h1{string-set:capitulo content()}.abertura .num{string-set:numero content()}
+/* Tabela curta sobe para o topo da página seguinte e o texto ocupa o espaço que sobraria. */
+.curta{float-reference:page;float:top}
